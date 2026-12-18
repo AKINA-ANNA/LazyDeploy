@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#070709" />
+  <meta name="description" content="Drop a folder. Ship to the cloud. LazyDeploy AI scans your project locally, finds the right free host, and launches it without Docker or server costs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LazyDeploy AI" />
+  <meta property="og:title" content="LazyDeploy AI — Drop a folder. Ship to the cloud." />
+  <meta property="og:description" content="Drop a folder. Ship to the cloud. Local-first project scanning, one-click CLI sign-in, and friction-free deploys to the hosts you already use." />
+  <meta property="og:image" content="https://lazydeploy.pages.dev/logo.png" />
+  <meta property="og:image:alt" content="LazyDeploy AI mascot" />
+  <meta property="og:url" content="https://lazydeploy.pages.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LazyDeploy AI — Drop a folder. Ship to the cloud." />
+  <meta name="twitter:description" content="Scans run locally. One-click CLI auth. Free and paid hosts supported with seamless pause and resume." />
+  <meta name="twitter:image" content="https://lazydeploy.pages.dev/logo.png" />
+  <title>LazyDeploy AI — Drop a folder. Ship to the cloud.</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="/js/view-boot.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <!-- ───────────────────────── LANDING OVERVIEW ───────────────────────── -->
+  <div id="landingView" class="ld-landing">
+    <div class="ld-preloader" id="ldPreloader" aria-hidden="true">
+      <svg class="ld-pre-svg" aria-hidden="true" focusable="false">
+        <path id="ldPrePath" d="" fill="none"></path>
+      </svg>
+      <div class="ld-pre-core">
+        <span class="ld-logo-frame ld-pre-logo"><img src="/logo.png" alt="" /></span>
+        <span class="ld-pre-label">LAZYLOADING</span>
+        <span class="ld-pre-count" id="ldPreCount">0%</span>
+      </div>
+    </div>
+
+    <div class="ld-atmosphere" aria-hidden="true">
+      <span class="ld-aura ld-aura-a"></span>
+      <span class="ld-aura ld-aura-b"></span>
+      <span class="ld-aura ld-aura-c"></span>
+    </div>
+
+    <header class="ld-nav-wrap">
+      <nav class="ld-nav" aria-label="Landing navigation">
+        <a class="ld-nav-logo" href="#ld-top" aria-label="LazyDeploy home">
+          <span class="ld-logo-frame"><img src="/logo.png" alt="" /></span>
+          <span class="ld-nav-wordmark">LazyDeploy</span>
+        </a>
+        <div class="ld-nav-side ld-nav-left">
+          <a class="ld-nav-link" href="#ld-guide">Steps</a>
+          <a class="ld-nav-link" href="#ld-features">Features</a>
+        </div>
+        <div class="ld-nav-side ld-nav-right">
+          <a class="ld-nav-link" href="#ld-hosts">Hosts</a>
+          <a class="ld-nav-link" href="https://github.com/lazydeploy-ai/lazydeploy" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="ld-companion" id="ldCompanionStatus" data-state="idle" role="status" aria-label="Local companion checking">
+            <span class="ld-companion-dot" aria-hidden="true"></span>
+          </span>
+          <button class="ld-btn ld-btn-primary ld-btn-sm" type="button" data-enter-console>Launch <span aria-hidden="true">→</span></button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="ld-main" id="ld-main">
+      <section class="ld-hero ld-reveal-section" id="ld-top" aria-labelledby="ld-hero-title">
+        <div class="ld-frame">
+          <div class="ld-hero-glow" aria-hidden="true"></div>
+          <div class="ld-hero-content">
+            <span class="ld-tag ld-hero-anim">100% LOCAL · ZERO DOCKER · ZERO SERVER COST</span>
+            <h1 class="ld-sr-only" id="ld-hero-title">Drop Code. Ship Live.</h1>
+            <div class="ld-hero-layout">
+              <div class="ld-hero-side ld-hero-side-left ld-hero-anim" aria-hidden="true">
+                <span class="ld-hero-kicker">DROP A FOLDER</span>
+                <span class="ld-giant">Drop <span class="ld-micro ld-micro-code">&lt;/&gt;</span><br />Code</span>
+              </div>
+
+              <div class="ld-video-stage ld-hero-anim" id="ld-demo">
+                <div class="ld-video-tilt" id="ldVideoTilt">
+                  <div class="ld-browser">
+                    <div class="ld-browser-bar">
+                      <span class="ld-traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="ld-browser-url">lazydeploy.pages.dev</span>
+                      <span class="ld-browser-grip" aria-hidden="true"></span>
+                    </div>
+                    <div class="ld-video-viewport">
+                      <video
+                        class="ld-video"
+                        id="ldDemoVideo"
+                        src="/video.mp4"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        controls
+                        preload="metadata"
+                        aria-label="LazyDeploy promo demo"
+                      ></video>
+                      <div class="ld-video-fallback" id="ldVideoFallback" hidden>
+                        <span class="ld-logo-frame"><img src="/logo.png" alt="" /></span>
+                        <p class="ld-fallback-eyebrow">LAZYDEPLOY IN MOTION</p>
+                        <p class="ld-fallback-title">Drop a folder.<br />Watch it go live.</p>
+                        <p class="ld-fallback-sub">Run <code>npx lazydeploy-ai</code> to try the full flow.</p>
+                      </div>
+                      <button class="ld-unmute" id="ldUnmuteBtn" type="button" aria-label="Unmute demo">
+                        <span aria-hidden="true">🔊</span> Unmute Demo
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ld-hero-side ld-hero-side-right ld-hero-anim" aria-hidden="true">
+                <span class="ld-hero-kicker">SHIP TO THE CLOUD</span>
+                <span class="ld-giant">Ship <span class="ld-micro ld-micro-bolt">⚡</span><br />Live</span>
+              </div>
+            </div>
+
+            <div class="ld-hero-dock ld-hero-anim">
+              <div class="ld-cmd">
+                <span class="ld-cmd-prompt" aria-hidden="true">$</span>
+                <code id="ldInstallCmd">npx lazydeploy-ai</code>
+                <button class="ld-copy" id="ldCopyCmd" type="button" aria-label="Copy install command">Copy</button>
+              </div>
+              <button class="ld-btn ld-btn-primary ld-btn-glow ld-btn-lg" type="button" data-enter-console>
+                <span class="ld-btn-bolt" aria-hidden="true">⚡</span> Start Deploying Free <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ld-local-note ld-section ld-reveal" aria-labelledby="ld-local-note-title">
+        <div class="ld-local-note-copy">
+          <span class="ld-local-kicker">LOCAL-FIRST BY DESIGN</span>
+          <h2 id="ld-local-note-title">Your browser is the guide. Your laptop does the work.</h2>
+          <p>
+            <strong>Local-first by design:</strong> Browsers can’t run npm builds or provider CLIs on their own.
+            Run <code>npx lazydeploy-ai</code> in your terminal (requires Node.js) to connect your machine.
+          </p>
+          <p class="ld-local-note-scope">
+            Scans and builds run locally. When you approve a deployment, your chosen host receives the output and
+            provider authentication needed to publish it; LazyDeploy does not receive your project files or keys.
+          </p>
+        </div>
+        <div
+          class="ld-local-flow"
+          role="img"
+          aria-label="Your browser scans the project, the local LazyDeploy companion runs builds and provider tools, and an approved deployment goes to your chosen host."
+        >
+          <div class="ld-flow-node">
+            <span class="ld-flow-node-icon" aria-hidden="true">01</span>
+            <strong>Browser</strong>
+            <small>Scan + host match</small>
+          </div>
+          <span class="ld-flow-arrow" aria-hidden="true">→</span>
+          <div class="ld-flow-node ld-flow-node-local">
+            <span class="ld-flow-node-icon" aria-hidden="true">02</span>
+            <strong>Your laptop</strong>
+            <code>npx lazydeploy-ai</code>
+            <small>Builds + provider CLI</small>
+          </div>
+          <span class="ld-flow-arrow" aria-hidden="true">→</span>
+          <div class="ld-flow-node">
+            <span class="ld-flow-node-icon" aria-hidden="true">03</span>
+            <strong>Chosen host</strong>
+            <small>On approved deploy</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="ld-features ld-section" id="ld-features" aria-labelledby="ld-features-title">
+        <div class="ld-section-head ld-reveal">
+          <span class="ld-tag">LOCAL-FIRST BY DESIGN</span>
+          <h2 id="ld-features-title">Quietly powerful. <em>Lazily smart.</em></h2>
+        </div>
+        <div class="ld-deck">
+          <article class="ld-feature-card ld-feature-periwinkle ld-reveal">
+            <div class="ld-feature-top">
+              <span class="ld-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3.2 5.2 6v5.3c0 4.2 2.8 7.5 6.8 9.5 4-2 6.8-5.3 6.8-9.5V6L12 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="m9.2 12.1 2 2 3.8-4.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="ld-feature-index">01</span>
+            </div>
+            <h3>Zero-Upload Privacy</h3>
+            <p>Scans run locally on your machine. <code>.env</code> secrets never leave your laptop.</p>
+            <span class="ld-feature-glow" aria-hidden="true"></span>
+          </article>
+
+          <article class="ld-feature-card ld-feature-emerald ld-reveal">
+            <div class="ld-feature-top">
+              <span class="ld-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M8.2 8.2c1.7 1.7 2.4 2.4 3.8 3.8 1.4-1.4 2.1-2.1 3.8-3.8M8.2 15.8c1.7-1.7 2.4-2.4 3.8-3.8 1.4 1.4 2.1 2.1 3.8 3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55" />
+                </svg>
+              </span>
+              <span class="ld-feature-index">02</span>
+            </div>
+            <h3>Project Doctor</h3>
+            <p>Auto-fixes SPA 404 refresh errors, <code>.gitignore</code> leaks, and port traps in 1 click.</p>
+            <span class="ld-feature-glow" aria-hidden="true"></span>
+          </article>
+
+          <article class="ld-feature-card ld-feature-glass ld-reveal">
+            <div class="ld-feature-top">
+              <span class="ld-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M9 7.5 4.5 12 9 16.5M15 7.5 19.5 12 15 16.5M13.2 5.8l-2.4 12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="ld-feature-index">03</span>
+            </div>
+            <h3>1-Click CLI Auth</h3>
+            <p>Sign in via official provider browser flows. No manual API key hunting.</p>
+            <span class="ld-feature-glow" aria-hidden="true"></span>
+          </article>
+        </div>
+      </section>
+
+      <section class="ld-guide ld-section" id="ld-guide" aria-labelledby="ld-guide-title">
+        <div class="ld-section-head ld-reveal">
+          <span class="ld-tag">FROM FIRST CLICK TO LIVE</span>
+          <h2 id="ld-guide-title">“5 Steps to deploy”</h2>
+          <p class="ld-guide-intro">A few glimpses of the path from choosing a project to sharing its live URL.</p>
+        </div>
+
+        <div class="ld-journey">
+          <article class="ld-journey-row ld-reveal">
+            <div class="ld-journey-copy">
+              <span class="ld-guide-kicker">01 / GET STARTED</span>
+              <h3>Choose your project</h3>
+              <p>Select or drop a folder to begin. LazyDeploy scans it in your browser, so your project files stay on your device.</p>
+            </div>
+            <figure class="ld-journey-shot">
+              <img src="/screenshots/choose-project.png" alt="LazyDeploy project-folder selection screen" loading="lazy" />
+            </figure>
+          </article>
+
+          <article class="ld-journey-row is-reversed ld-reveal">
+            <div class="ld-journey-copy">
+              <span class="ld-guide-kicker">02 / REVIEW</span>
+              <h3>Understand your project</h3>
+              <p>Review launch readiness, project details, and any deployment notes before you choose where to ship.</p>
+            </div>
+            <figure class="ld-journey-shot">
+              <img src="/screenshots/project-review.png" alt="LazyDeploy project review with deployability and launch-readiness details" loading="lazy" />
+            </figure>
+          </article>
+
+          <article class="ld-journey-row ld-reveal">
+            <div class="ld-journey-copy">
+              <span class="ld-guide-kicker">03 / FIND YOUR HOST</span>
+              <h3>Choose a best-fit host</h3>
+              <p>Compare a tailored recommendation with other providers, then continue when you’re ready to launch.</p>
+            </div>
+            <figure class="ld-journey-shot">
+              <img src="/screenshots/host-match.png" alt="LazyDeploy host recommendations and the next step to launch" loading="lazy" />
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <section class="ld-band ld-reveal" aria-labelledby="ld-band-title">
+        <div class="ld-band-wave" aria-hidden="true"></div>
+        <div class="ld-band-inner">
+          <h2 class="ld-band-title" id="ld-band-title">Zero Servers.</h2>
+          <div class="ld-band-copy">
+            <p>Everything builds locally using your own free cloud accounts. Paid hosts stay supported too—with seamless Pause &amp; Resume if you hit a billing screen.</p>
+            <button class="ld-btn ld-btn-glass ld-btn-lg" type="button" data-enter-console>
+              Open Console <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ld-hosts ld-section" id="ld-hosts" aria-labelledby="ld-hosts-title">
+        <p class="ld-hosts-label ld-reveal" id="ld-hosts-title">SHIPS TO THE HOSTS YOU ALREADY USE</p>
+        <ul class="ld-hosts-list ld-reveal" aria-label="Supported hosting providers">
+          <li class="ld-host-badge">Cloudflare Pages</li>
+          <li class="ld-host-badge">Vercel</li>
+          <li class="ld-host-badge">Netlify</li>
+          <li class="ld-host-badge">GitHub Pages</li>
+          <li class="ld-host-badge">Firebase</li>
+          <li class="ld-host-badge">Railway</li>
+          <li class="ld-host-badge">Fly.io</li>
+          <li class="ld-host-badge">Render</li>
+        </ul>
+      </section>
+
+      <footer class="ld-footer">
+        <div class="ld-finale ld-reveal">
+          <span class="ld-logo-frame ld-finale-logo"><img src="/logo.png" alt="LazyDeploy mascot" /></span>
+          <p class="ld-finale-tagline">“Sometimes the laziest is the smartest way.”</p>
+          <button class="ld-btn ld-btn-primary ld-btn-glow ld-btn-lg" type="button" data-enter-console>
+            Start Deploying <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="ld-footer-meta">
+          <span>© 2026 LazyDeploy | A vibecoded project </span>
+          <a href="https://github.com/lazydeploy-ai/lazydeploy" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ───────────────────────── EXISTING CONSOLE ───────────────────────── -->
+  <div id="consoleView" hidden>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="ambient" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+  </div>
+
+  <div class="shell">
+    <header class="topbar glass">
+      <div class="brand">
+        <img class="brand-mark" src="/logo.png" alt="" />
+        <span class="brand-text">
+          <strong>LazyDeploy</strong>
+          <small>Private project scanner</small>
+        </span>
+      </div>
+      <div class="topbar-meta">
+        <button class="btn btn-ghost overview-btn" type="button" id="overview-btn">← Overview</button>
+        <span class="pill pill-live" id="health-pill">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="health-text">Connecting</span>
+        </span>
+        <button class="btn btn-ghost" type="button" id="account-btn" hidden>Sign in</button>
+        <button class="btn btn-ghost" type="button" id="saved-scans-btn" hidden>Saved scans</button>
+      </div>
+    </header>
+
+    <nav class="stepper" aria-label="Progress">
+      <ol>
+        <li class="step is-active" data-step="1" aria-current="step">
+          <span class="node">01</span>
+          <span class="step-text">Choose</span>
+        </li>
+        <li class="step" data-step="2">
+          <span class="node">02</span>
+          <span class="step-text">Scan</span>
+        </li>
+        <li class="step" data-step="3">
+          <span class="node">03</span>
+          <span class="step-text">Read</span>
+        </li>
+        <li class="step" data-step="4">
+          <span class="node">04</span>
+          <span class="step-text">Host</span>
+        </li>
+        <li class="step" data-step="5">
+          <span class="node">05</span>
+          <span class="step-text">Launch</span>
+        </li>
+      </ol>
+    </nav>
+
+    <main class="stage" id="main">
+      <!-- ───────────────────────── STEP 1 ───────────────────────── -->
+      <section class="view is-active" data-view="1" aria-labelledby="step1-title">
+        <div class="view-head">
+          <p class="eyebrow">Step one</p>
+          <h1 id="step1-title">Where's your project?</h1>
+          <p class="lede">Choose a project folder. LazyDeploy reads it in your browser — your files are not uploaded.</p>
+        </div>
+
+        <section class="glass launch-cwd" id="launch-cwd" aria-labelledby="launch-cwd-label" hidden>
+          <div class="launch-cwd-copy">
+            <p class="eyebrow" id="launch-cwd-label">Current folder</p>
+            <code id="launch-cwd-path">—</code>
+            <small>Detected from the folder where you started LazyDeploy.</small>
+          </div>
+          <button class="btn btn-primary" type="button" id="launch-cwd-scan">
+            Scan this folder <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <div class="dropzone glass" id="dropzone" tabindex="0" role="button"
+             aria-label="Choose a project folder, or drop a folder here">
+          <div class="dz-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.6c.6 0 1.2.2 1.6.7L12.6 7H18a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5v-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M12 15.5v-5M9.7 12.7 12 10.4l2.3 2.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="dz-title">Choose or drop your project folder</p>
+          <p class="dz-sub">or <span class="link" id="browse-btn">select one folder</span></p>
+          <p class="dz-hint">node_modules, .git and secret .env files are skipped automatically.</p>
+        </div>
+        <input id="folder-input" type="file" webkitdirectory directory multiple hidden />
+
+        <section class="glass card companion-banner" id="companion-banner" aria-labelledby="companion-banner-title" hidden>
+          <div class="companion-banner-head">
+            <div>
+              <p class="eyebrow">Local companion</p>
+              <h2 id="companion-banner-title">Connect your local companion to build &amp; deploy</h2>
+            </div>
+            <span class="pill is-offline companion-banner-pill" aria-live="polite">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="companion-banner-status">Waiting for companion</span>
+            </span>
+          </div>
+          <p class="companion-banner-copy">
+            Scanning works right here in your browser. To run builds, one-click CLI deploys and hosting logins, start the companion on your computer and keep the terminal open.
+          </p>
+          <div class="command-pill companion-command">
+            <code id="companion-banner-cmd">npx lazydeploy-ai</code>
+            <button class="icon-btn" type="button" id="companion-banner-copy">Copy</button>
+          </div>
+          <p class="companion-banner-hint">
+            Checks <code id="companion-banner-endpoint">http://127.0.0.1:4322</code> every 3 seconds. This page updates by itself.
+          </p>
+        </section>
+      </section>
+
+      <!-- ───────────────────────── STEP 2 ───────────────────────── -->
+      <section class="view" data-view="2" aria-labelledby="step2-title" hidden>
+        <div class="view-head">
+          <p class="eyebrow">Step two</p>
+          <h2 id="step2-title">Reading the folder.</h2>
+          <p class="lede path-line" id="scan-target">—</p>
+        </div>
+
+        <div class="scan-stage glass">
+          <div class="explorer" aria-label="Project files being read">
+            <div class="explorer-bar">
+              <span class="explorer-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="explorer-title" id="explorer-title">project</span>
+              <span class="explorer-count" id="explorer-count">Scanning…</span>
+            </div>
+            <div class="explorer-path" id="explorer-path" aria-hidden="true">~</div>
+            <div class="explorer-list" id="explorer-list" aria-live="polite"></div>
+          </div>
+
+          <div class="scan-meta">
+            <div class="progress-row">
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+                <i id="progress-bar"></i>
+              </div>
+              <span class="progress-pct" id="progress-pct">0%</span>
+            </div>
+            <p class="progress-phase" id="progress-phase">Getting ready…</p>
+            <ul class="phase-list" id="phase-list">
+              <li data-phase="tree"><span class="phase-dot"></span>Files</li>
+              <li data-phase="manifests"><span class="phase-dot"></span>Config</li>
+              <li data-phase="env"><span class="phase-dot"></span>Environment</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="log glass" id="log" role="log" aria-live="polite" aria-label="Scan log"></div>
+
+        <div class="view-actions" id="scan-actions" hidden>
+          <button class="btn btn-ghost" type="button" id="scan-back">← Choose another folder</button>
+          <button class="btn btn-primary" type="button" id="scan-retry">Try again</button>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── STEP 3 ───────────────────────── -->
+      <section class="view" data-view="3" aria-labelledby="step3-title" hidden>
+        <div class="view-head">
+          <p class="eyebrow">Your read</p>
+          <h2 id="step3-title">The honest version.</h2>
+          <p class="lede" id="report-summary">—</p>
+        </div>
+
+        <details class="glass card deployment-card" id="deployment-card">
+          <summary class="deployment-summary" aria-controls="deployment-content">
+            <span class="deployment-alert-icon" aria-hidden="true">!</span>
+            <span class="deployment-summary-copy">
+              <span class="deployment-kicker">Project Doctor · Deployability</span>
+              <strong id="deployment-banner">Checking your project…</strong>
+              <small id="deployment-hint">Click to see the problems and how to fix them.</small>
+            </span>
+            <span class="badge" id="deployment-badge">—</span>
+            <span class="deployment-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="deployment-content" id="deployment-content">
+            <p class="deployment-note">
+              This check runs in your browser. Your project is not changed, and its files are not uploaded.
+            </p>
+            <ul class="deployment-findings" id="deployment-findings" aria-live="polite"></ul>
+            <p class="deployment-limits" id="deployment-limits">
+              This check cannot run your app or prove that it is secure. Always test it on your chosen host.
+            </p>
+          </div>
+        </details>
+
+        <section class="wrapped" id="wrapped" aria-roledescription="carousel" aria-label="Launch readiness report">
+          <div class="wrapped-aurora" aria-hidden="true">
+            <span class="wa wa-a"></span>
+            <span class="wa wa-b"></span>
+            <span class="wa wa-c"></span>
+          </div>
+          <div class="wrapped-slides" id="wrapped-slides"></div>
+          <div class="wrapped-controls">
+            <div class="wrapped-dots" id="wrapped-dots" role="tablist" aria-label="Market report slides"></div>
+            <div class="wrapped-arrows">
+              <button class="round-btn" type="button" id="wrapped-prev" aria-label="Previous slide">←</button>
+              <button class="round-btn" type="button" id="wrapped-next" aria-label="Next slide">→</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="stat-grid" id="stat-grid">
+          <div class="stat glass">
+            <span class="stat-label">Stack</span>
+            <strong id="stat-stack">—</strong>
+            <small id="stat-stack-sub">—</small>
+          </div>
+          <div class="stat glass">
+            <span class="stat-label">Files</span>
+            <strong id="stat-files">—</strong>
+            <small id="stat-files-sub">—</small>
+          </div>
+          <div class="stat glass">
+            <span class="stat-label">Env vars</span>
+            <strong id="stat-env">—</strong>
+            <small>names only, never values</small>
+          </div>
+          <div class="stat glass">
+            <span class="stat-label">Scan</span>
+            <strong id="stat-runtime">—</strong>
+            <small id="stat-runtime-sub">—</small>
+          </div>
+        </div>
+
+        <article class="glass card card-env">
+          <header class="card-head">
+            <h3>Environment variables</h3>
+            <span class="badge" id="env-count">0</span>
+          </header>
+          <p class="note">Only the names are read. Values never leave your machine.</p>
+          <div class="env-list" id="env-list"></div>
+        </article>
+
+        <div class="report-grid">
+          <article class="glass card card-tree">
+            <header class="card-head">
+              <h3>Project files</h3>
+              <div class="card-tools">
+                <span class="badge" id="tree-badge">—</span>
+                <button class="icon-btn" type="button" data-copy="tree" aria-label="Copy file tree">Copy</button>
+              </div>
+            </header>
+            <pre class="tree" id="tree-view" tabindex="0"></pre>
+          </article>
+
+          <article class="glass card card-manifests">
+            <header class="card-head">
+              <h3>Manifests</h3>
+              <div class="card-tools"><span class="badge" id="manifest-count">0</span></div>
+            </header>
+            <div class="tabs" id="manifest-tabs" role="tablist" aria-label="Manifest files"></div>
+            <pre class="manifest" id="manifest-view" role="tabpanel" aria-label="Manifest contents" tabindex="0"></pre>
+          </article>
+        </div>
+
+        <article class="glass card card-health">
+          <header class="card-head">
+            <h3>Checks</h3>
+          </header>
+          <ul class="checks" id="checks"></ul>
+        </article>
+
+        <div class="view-actions">
+          <button class="btn btn-ghost" type="button" data-goto="1">← Start over</button>
+          <div class="action-cluster">
+            <button class="btn btn-ghost" type="button" id="copy-report">Copy report</button>
+            <button class="btn btn-ghost" type="button" id="save-report" hidden>Save summary</button>
+            <button class="btn btn-primary" type="button" data-goto="4">Find my host <span class="btn-arrow" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── STEP 4 ───────────────────────── -->
+      <section class="view" data-view="4" aria-labelledby="step4-title" hidden>
+        <div class="view-head">
+          <p class="eyebrow">Step four</p>
+          <h2 id="step4-title">Let's find your host.</h2>
+          <p class="lede" id="host-lede">Three quick answers, then a search beyond the usual suspects.</p>
+        </div>
+
+        <section class="quiz glass" id="quiz" aria-label="Hosting preferences">
+          <form id="quiz-form">
+            <fieldset class="quiz-q">
+              <legend>What should it cost?</legend>
+              <p class="quiz-hint">Free tiers, cheap plans, or performance first.</p>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="budget" value="free" checked />
+                  <span class="choice-body"><strong>Free if possible</strong><small>Generous free tiers, no card</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="budget" value="cheap" />
+                  <span class="choice-body"><strong>A few dollars</strong><small>Small monthly bill is fine</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="budget" value="premium" />
+                  <span class="choice-body"><strong>Performance first</strong><small>Price is secondary</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz-q">
+              <legend>Where are your people?</legend>
+              <p class="quiz-hint">The closer the servers, the faster it feels.</p>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="region" value="global" checked />
+                  <span class="choice-body"><strong>Everywhere</strong><small>A global audience</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="region" value="eu" />
+                  <span class="choice-body"><strong>Europe</strong><small>Mostly EU visitors</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="region" value="us" />
+                  <span class="choice-body"><strong>United States</strong><small>Mostly US visitors</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="region" value="apac" />
+                  <span class="choice-body"><strong>Asia-Pacific</strong><small>Mostly APAC visitors</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz-q">
+              <legend>What matters most?</legend>
+              <p class="quiz-hint">This nudges the search towards the right kind of host.</p>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="priority" value="simple" checked />
+                  <span class="choice-body"><strong>Just get it live</strong><small>Zero config, few clicks</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="priority" value="control" />
+                  <span class="choice-body"><strong>Full control</strong><small>Containers and config</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="priority" value="database" />
+                  <span class="choice-body"><strong>Data included</strong><small>A managed database</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="quiz-foot">
+              <button class="btn btn-primary" type="submit" id="search-btn">
+                Search for hosts
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="quiz-note">Your answers stay in this tab. Only simple host-search phrases are sent for live web search.</p>
+            </div>
+          </form>
+        </section>
+
+        <section class="hunt glass" id="hunt" aria-live="polite" hidden>
+          <div class="hunt-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="hunt-copy">
+            <p class="hunt-status" id="hunt-status">Reading your project…</p>
+            <ul class="hunt-queries" id="hunt-queries"></ul>
+            <p class="hunt-note" id="hunt-note"></p>
+            <button class="btn btn-ghost" type="button" id="hunt-retry" hidden>Adjust answers</button>
+          </div>
+        </section>
+
+        <div class="host-result" id="host-result" hidden></div>
+
+        <section class="glass launch-cta-panel" id="launch-cta" aria-labelledby="launch-cta-title" hidden>
+          <div class="launch-cta-copy">
+            <p class="eyebrow">Next stop</p>
+            <h3 id="launch-cta-title">Ready to launch?</h3>
+            <p id="launch-cta-note">Your recommendation is saved on this page. Continue when you want a calm, separate launch checklist.</p>
+          </div>
+          <button class="btn-ship" type="button" id="continue-launch">
+            Continue to launch <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <div class="view-actions">
+          <button class="btn btn-ghost" type="button" data-goto="3">← Back to review</button>
+          <button class="btn btn-ghost" type="button" id="restart">Scan another project</button>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── STEP 5 ───────────────────────── -->
+      <section class="view" data-view="5" aria-labelledby="step5-title" hidden>
+        <div class="view-head launch-head">
+          <p class="eyebrow">Step five · Launch</p>
+          <h2 id="step5-title">Ready when you are.</h2>
+          <p class="lede" id="deploy-summary">Choose a host first, then launch it from here.</p>
+        </div>
+
+        <section class="launch-stage glass" id="launch-stage" aria-labelledby="launch-stage-title">
+          <div class="launch-orbit" aria-hidden="true">
+            <span class="orbit-ring ring-a"></span>
+            <span class="orbit-ring ring-b"></span>
+            <span class="orbit-core"></span>
+          </div>
+          <div class="launch-stage-copy">
+            <p class="eyebrow">Flight plan</p>
+            <h3 id="launch-stage-title">Launching with <span id="launch-stage-host">your host</span></h3>
+            <p class="launch-stage-note" id="launch-stage-note">Your host recommendation stays on this page. Connect the local companion, sign in and launch without leaving the flow.</p>
+            <ol class="launch-runway" id="launch-runway">
+              <li class="is-done">
+                <span class="runway-dot" aria-hidden="true"></span>
+                <span><strong>Project read</strong><small>Files scanned in your browser</small></span>
+              </li>
+              <li class="is-done">
+                <span class="runway-dot" aria-hidden="true"></span>
+                <span><strong>Host chosen</strong><small id="launch-runway-host">Recommendation saved</small></span>
+              </li>
+              <li id="launch-runway-publish">
+                <span class="runway-dot" aria-hidden="true"></span>
+                <span><strong id="launch-runway-publish-title">Companion check</strong><small id="launch-runway-publish-note">Looking for the local companion…</small></span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="launch-panel" id="launch-panel" hidden>
+          <section class="glass card launch-companion-card" id="launch-companion-card">
+            <div class="launch-companion-row">
+              <div class="launch-companion-meta">
+                <span class="pill launch-pill" id="launch-companion-pill">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span id="launch-companion-text">Checking local companion…</span>
+                </span>
+                <small class="launch-companion-sub" id="launch-companion-sub">
+                  Local CLI builds &amp; 1-click OAuth run on <code>http://127.0.0.1:4322</code>.
+                </small>
+              </div>
+              <div class="launch-companion-actions" id="launch-companion-offline" hidden>
+                <div class="command-pill">
+                  <code id="launch-companion-cmd">npx lazydeploy-ai</code>
+                  <button class="icon-btn" type="button" id="launch-copy-cmd">Copy</button>
+                </div>
+                <button class="btn btn-ghost" type="button" id="launch-companion-retry">Check again</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass card launch-deploy-card" id="launch-deploy-card">
+            <header class="card-head">
+              <div>
+                <p class="eyebrow">One-click launch</p>
+                <h3 id="launch-host-title">Deploy to your best host</h3>
+              </div>
+              <span class="badge launch-auth-badge" id="launch-auth-badge" hidden>Checking account…</span>
+            </header>
+
+            <div class="launch-target-row" id="launch-target-row">
+              <label class="field launch-provider-field" id="launch-provider-select-wrap">
+                <span class="field-label">Deploy provider</span>
+                <select id="launch-provider-select" aria-label="Deployment provider"></select>
+              </label>
+              <label class="field launch-folder-field" id="launch-folder-select-wrap" hidden>
+                <span class="field-label">Local project folder</span>
+                <select id="launch-folder-select"></select>
+              </label>
+              <label class="field launch-folder-field" id="launch-folder-input-wrap" hidden>
+                <span class="field-label">Local project folder path</span>
+                <input id="launch-folder-input" type="text" placeholder="/path/to/your/project" autocomplete="off" />
+              </label>
+            </div>
+
+            <div class="launch-blueprint-row" id="launch-blueprint-row"></div>
+
+            <details class="launch-env-details" id="launch-env-details" hidden>
+              <summary>Environment variables detected in scan</summary>
+              <div class="deploy-env-fields" id="launch-env-fields"></div>
+            </details>
+
+            <div class="launch-auth-area" id="launch-auth-area">
+              <div class="launch-cta-row" id="launch-connect-row" hidden>
+                <button class="btn btn-primary launch-primary-btn" type="button" id="launch-connect-btn">
+                  Connect Account →
+                </button>
+                <span class="launch-cta-hint">1-click browser sign-in via the official CLI — no API key copy-pasting needed.</span>
+              </div>
+
+              <div class="launch-prompt-card" id="launch-prompt-card" hidden>
+                <p class="launch-prompt-label" id="launch-prompt-label">Complete sign-in in your browser:</p>
+                <div class="launch-prompt-actions">
+                  <a class="btn btn-primary" id="launch-auth-url" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                    Open Auth Page ↗
+                  </a>
+                  <div class="launch-code-pill" id="launch-auth-code-wrap" hidden>
+                    <span class="launch-code-label" id="launch-auth-code-title">Device code</span>
+                    <strong id="launch-auth-code"></strong>
+                    <button class="icon-btn" type="button" id="launch-copy-code">Copy</button>
+                  </div>
+                </div>
+                <form class="launch-code-form" id="launch-auth-code-form" hidden>
+                  <label class="field" for="launch-auth-code-input">
+                    <span class="field-label" id="launch-auth-code-input-label">Paste the authorization code from the provider sign-in page</span>
+                    <input
+                      id="launch-auth-code-input"
+                      name="authorizationCode"
+                      type="text"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      placeholder="Paste the code shown after you approve access"
+                    />
+                  </label>
+                  <button class="btn btn-primary" type="submit" id="launch-auth-code-submit">
+                    Complete sign-in →
+                  </button>
+                </form>
+              </div>
+
+              <div class="launch-cta-row" id="launch-deploy-row" hidden>
+                <button class="btn-ship launch-deploy-btn" type="button" id="launch-deploy-btn">
+                  ⚡ DEPLOY
+                </button>
+              </div>
+            </div>
+
+            <p class="deploy-message" id="launch-status-msg" role="status" aria-live="polite"></p>
+
+            <details class="launch-advanced" id="launch-advanced">
+              <summary>Advanced: paste token manually</summary>
+              <div class="launch-advanced-body">
+                <p class="deploy-note">
+                  Prefer a manual API token or browser-only static upload? Use the manual token uploader without CLI login.
+                </p>
+                <button class="btn btn-ghost" type="button" id="launch-open-manual">Open manual token uploader →</button>
+              </div>
+            </details>
+          </section>
+
+          <section class="glass card launch-paywall-card" id="launch-paywall-card" hidden>
+            <p class="eyebrow">Billing required</p>
+            <h3>Deployment paused for provider billing</h3>
+            <p class="deploy-note" id="launch-paywall-msg"></p>
+            <div class="action-cluster">
+              <a class="btn btn-ghost" id="launch-paywall-billing" href="#" target="_blank" rel="noopener noreferrer">
+                Open Billing Page ↗
+              </a>
+              <button class="btn btn-primary" type="button" id="launch-resume-btn">
+                ✓ Billing Added — Resume Deploy →
+              </button>
+            </div>
+          </section>
+
+          <section class="glass card deploy-log-card" id="launch-terminal-card" hidden>
+            <header class="card-head">
+              <h3 id="launch-terminal-title">Live deploy output</h3>
+              <span class="badge" id="launch-terminal-status">Ready</span>
+            </header>
+            <pre class="deploy-log" id="launch-terminal" role="log" aria-live="polite"></pre>
+          </section>
+
+          <section class="glass card deploy-success-card" id="launch-success-card" hidden>
+            <p class="eyebrow">Deployment complete</p>
+            <h3><span class="live-dot" aria-hidden="true"></span>Live in production</h3>
+            <a id="launch-live-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <div class="action-cluster">
+              <button class="btn btn-ghost" type="button" id="launch-copy-url">Copy Link</button>
+              <a class="btn btn-primary" id="launch-visit-url" href="#" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+            </div>
+            <p class="deploy-message" id="launch-health-msg" role="status"></p>
+          </section>
+        </section>
+
+        <details class="glass launch-advanced-panel" id="advanced-deploy">
+          <summary>
+            <span><strong>Advanced:</strong> built-in companion pairing deploy</span>
+            <span class="advanced-hint">Direct upload, build checks and provider consent</span>
+          </summary>
+          <div class="launch-advanced-content">
+            <p class="deploy-note">
+              Use this flow for direct static uploads or when you want to review build steps, environment values and provider checks before deploying. It can pair with the companion using the one-time code shown in your terminal.
+            </p>
+        <section class="glass card deploy-card" id="companion-card" aria-labelledby="companion-title">
+          <header class="card-head">
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h3 id="companion-title">Connect your computer</h3>
+            </div>
+            <span class="badge" id="companion-status">Not connected</span>
+          </header>
+          <p class="deploy-note">
+            On the computer with your project, open a terminal in the LazyDeploy app folder and run <code>npm start</code>. Keep it open, then enter the address and one-time code it prints.
+          </p>
+          <div class="deploy-fields deploy-connect-fields">
+            <label class="field">
+              <span class="field-label">Local companion address</span>
+              <input id="companion-url" type="url" value="http://127.0.0.1:4322" autocomplete="url" />
+            </label>
+            <label class="field">
+              <span class="field-label">One-time code from its terminal</span>
+              <input id="companion-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" />
+            </label>
+            <button class="btn btn-primary" type="button" id="companion-connect">Connect</button>
+          </div>
+          <p class="deploy-message" id="companion-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="glass card deploy-card" id="deploy-project-card" hidden>
+          <header class="card-head">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h3>Choose the local project copy</h3>
+            </div>
+          </header>
+          <p class="deploy-note">LazyDeploy found matching folders on this computer. Choose the one you scanned.</p>
+          <label class="field">
+            <span class="field-label">Project folder</span>
+            <select id="deploy-project-select"></select>
+          </label>
+        </section>
+
+        <section class="glass card deploy-card" id="deploy-provider-card" hidden>
+          <header class="card-head">
+            <div>
+              <p class="eyebrow" id="deploy-provider-step">Step 3</p>
+              <h3 id="deploy-provider-title">Connect your hosting account</h3>
+            </div>
+          </header>
+          <p class="deploy-note" id="deploy-provider-note"></p>
+          <label class="field" id="deploy-static-provider-choice" hidden>
+            <span class="field-label">Choose a direct static host</span>
+            <select id="deploy-static-provider"></select>
+          </label>
+          <div class="deploy-fields" id="deploy-provider-fields"></div>
+          <button class="btn btn-ghost" type="button" id="deploy-provider-connect">Connect account</button>
+          <a class="deploy-billing-link" id="deploy-billing-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the provider's billing page</a>
+          <p class="deploy-message" id="deploy-provider-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="glass card deploy-card" id="deploy-build-card" hidden>
+          <header class="card-head">
+            <div>
+              <p class="eyebrow">Step 4</p>
+              <h3>Build settings and app values</h3>
+            </div>
+          </header>
+          <label class="field" id="deploy-output-field">
+            <span class="field-label">Built site folder</span>
+            <input id="deploy-output-dir" type="text" value="dist" autocomplete="off" />
+          </label>
+          <p class="deploy-note">
+            LazyDeploy checks the project build script. If it finds one, it runs the package install and build locally before upload. For backend and Render projects, the provider handles the build or redeploy.
+          </p>
+          <p class="deploy-note" id="deploy-build-plan" role="status"></p>
+          <div class="deploy-env-fields" id="deploy-env-fields"></div>
+        </section>
+
+        <section class="glass card deploy-card deploy-confirm-card" id="deploy-confirm-card" hidden>
+          <p class="eyebrow" id="deploy-confirm-step">Step 5</p>
+          <label class="deploy-consent">
+            <input id="deploy-trust-project" type="checkbox" />
+            <span id="deploy-trust-text">I trust this project and approve starting this deployment. If a local build runs, I approve its install and build scripts.</span>
+          </label>
+          <label class="deploy-consent" id="deploy-paid-row" hidden>
+            <input id="deploy-paid-confirm" type="checkbox" />
+            <span>I understand this host may charge me. Do not start a paid deployment without this confirmation.</span>
+          </label>
+          <button class="btn btn-primary" type="button" id="deploy-start" disabled>Build and deploy</button>
+          <p class="deploy-message" id="deploy-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="glass card deploy-log-card" id="deploy-log-card" hidden>
+          <header class="card-head">
+            <h3 id="deploy-log-title">Deployment progress</h3>
+            <span class="badge" id="deploy-log-status">Preparing</span>
+          </header>
+          <pre class="deploy-log" id="deploy-log" role="log" aria-live="polite"></pre>
+        </section>
+
+        <section class="glass card deploy-success-card" id="deploy-success-card" hidden>
+          <p class="eyebrow">Deployment complete</p>
+          <h3><span class="live-dot" aria-hidden="true"></span>Live in production</h3>
+          <a id="deploy-live-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <div class="action-cluster">
+            <button class="btn btn-ghost" type="button" id="deploy-copy-url">Copy link</button>
+            <a class="btn btn-primary" id="deploy-visit-url" href="#" target="_blank" rel="noopener noreferrer">Visit site ↗</a>
+          </div>
+          <p class="deploy-message" id="deploy-health-message" role="status"></p>
+        </section>
+          </div>
+        </details>
+
+        <div class="view-actions">
+          <button class="btn btn-ghost" type="button" data-goto="4">← Back to hosts</button>
+          <button class="btn btn-ghost" type="button" data-goto="1">Scan another project</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Scans stay in your browser · MIT</span>
+      <span class="footer-mono" id="footer-runtime">inspector</span>
+    </footer>
+  </div>
+
+  <div class="modal" id="auth-modal" hidden>
+    <div class="modal-backdrop" data-close-auth></div>
+    <div class="modal-panel auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h2 id="auth-title">Sign in to LazyDeploy</h2>
+        </div>
+        <button class="icon-btn close-btn" type="button" id="auth-close" aria-label="Close sign-in">✕</button>
+      </header>
+      <button class="btn btn-ghost auth-google" type="button" id="google-signin">Continue with Google</button>
+      <div class="auth-divider"><span>or use email</span></div>
+      <form class="auth-form" id="auth-form">
+        <label class="field" id="auth-email-field">
+          <span class="field-label">Email</span>
+          <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+        </label>
+        <label class="field" id="auth-password-field">
+          <span class="field-label">Password</span>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required />
+        </label>
+        <label class="field" id="auth-confirm-field" hidden>
+          <span class="field-label">Confirm password</span>
+          <input id="auth-confirm" name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" />
+        </label>
+        <button class="btn btn-primary" type="submit" id="auth-submit">Sign in</button>
+      </form>
+      <button class="link auth-link" type="button" id="auth-forgot">Forgot password?</button>
+      <button class="link auth-link" type="button" id="auth-mode-toggle">Create an account</button>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="modal" id="saved-modal" hidden>
+    <div class="modal-backdrop" data-close-saved></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h2 id="saved-title">Saved scan summaries</h2>
+        </div>
+        <button class="icon-btn close-btn" type="button" id="saved-close" aria-label="Close saved scans">✕</button>
+      </header>
+      <p class="browser-hint">Only the score, category and short recommendations are saved. Project files, paths and secret values are not.</p>
+      <div class="browser-list" id="saved-list" aria-live="polite"></div>
+    </div>
+  </div>
+
+    <div class="cut" id="cut" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

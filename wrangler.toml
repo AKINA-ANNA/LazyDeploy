@@ -1,0 +1,9 @@
+name = "lazydeploy"
+compatibility_date = "2025-03-01"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lazydeploy-db"
+database_id = "6687c0cc-43c3-44b7-b4b8-a906e4dfa956"
+migrations_dir = "./migrations"

@@ -1,0 +1,43 @@
+{
+  "name": "lazydeploy-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Calm, local-first deploy assistant: inspect a project, find the right host and launch it without Docker.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "lazydeploy": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "public/",
+    "functions/",
+    "server.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "inspect": "node src/inspector/cli.js",
+    "test": "node --test",
+    "build:pages": "node scripts/build-pages.js",
+    "deploy:pages": "npm run build:pages && wrangler pages deploy dist"
+  },
+  "keywords": [
+    "deploy",
+    "inspector",
+    "netlify",
+    "vercel",
+    "cloudflare-pages",
+    "railway",
+    "hosting",
+    "cli"
+  ],
+  "devDependencies": {
+    "wrangler": "4.174.0"
+  }
+}

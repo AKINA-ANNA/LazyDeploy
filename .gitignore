@@ -1,0 +1,33 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# local secrets — never commit
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# local build output
+dist/
+out/
+build/
+tmp/
+
+# provider / platform working folders
+.wrangler/
+.vercel/
+.netlify/
+.dev.vars
+
+node_modules/
+.env
+.env.*
+.npmrc
+.DS_Store
+.vercel/
+.netlify/
+.wrangler/
+*.mov
+tmp/
